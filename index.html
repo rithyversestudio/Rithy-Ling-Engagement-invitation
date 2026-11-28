@@ -55,7 +55,7 @@
   .ct-wrap { position:relative; }
   .ct-menu { min-width:230px; padding:10px; gap:2px; right:-120px; }
   .ct-menu .ct-h { font:13px var(--noto); color:#a6a6a6; padding:6px 10px 2px; }
-  .ct-menu a { display:flex; align-items:center; gap:10px; padding:10px; border-radius:8px; color:var(--g); text-decoration:none; font:500 16px 'Cormorant Garamond',serif; font-size:17px; }
+  .ct-menu a { display:flex; align-items:center; gap:10px; padding:10px; border-radius:8px; color:var(--g); text-decoration:none; font:500 15px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; letter-spacing:.3px; }
   .ct-menu a:hover { background:#eef2ec; }
   .ct-menu hr { border:0; border-top:1px solid #e6ece4; margin:6px 4px; }
   .lost { background:none; border:0; color:#a6a6a6; font:13px var(--noto); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
@@ -235,9 +235,7 @@
      href="https://maps.app.goo.gl/z9hQHuHpeojvWXur5">
     <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1.5C9.81276 1.50258 7.71584 2.3726 6.16922 3.91922C4.62261 5.46584 3.75259 7.56276 3.75001 9.75C3.74799 11.5373 4.33179 13.276 5.412 14.7C5.412 14.7 5.637 14.9963 5.67375 15.039L12 22.5L18.3293 15.0353C18.3623 14.9955 18.588 14.7 18.588 14.7L18.5888 14.6978C19.6682 13.2743 20.2517 11.5365 20.25 9.75C20.2474 7.56276 19.3774 5.46584 17.8308 3.91922C16.2842 2.3726 14.1872 1.50258 12 1.5ZM15.859 10.3102L12.0026 14.25L8.14072 10.3102C7.67702 9.83145 7.41774 9.19108 7.41774 8.52457C7.41774 7.85806 7.67702 7.21769 8.14072 6.73892C8.36797 6.50497 8.63986 6.31899 8.94028 6.19199C9.24069 6.065 9.56354 5.99956 9.8897 5.99956C10.2159 5.99956 10.5387 6.065 10.8391 6.19199C11.1395 6.31899 11.4114 6.50497 11.6387 6.73892L12.0026 7.11017L12.3628 6.73892C12.5901 6.50497 12.862 6.31899 13.1624 6.19199C13.4628 6.065 13.7857 5.99956 14.1118 5.99956C14.438 5.99956 14.7608 6.065 15.0612 6.19199C15.3616 6.31899 15.6335 6.50497 15.8608 6.73892C16.3245 7.21769 16.5838 7.85806 16.5838 8.52457C16.5838 9.19108 16.3245 9.83145 15.8608 10.3102" fill="#fff"/></svg><span data-k="map">បើកផែនទី</span></a>
 
-  <button class="abs cx lost nowrap" style="top:1655px;line-height:20px" data-k="lost">វង្វេងផ្លូវ? ទាក់ទងមកយើងខ្ញុំ</button>
-
-  <!-- Dress code -->
+    <!-- Dress code -->
   <div class="abs center reveal" style="left:20px;top:1754px;width:400px;display:flex;flex-direction:column;gap:10px">
     <p class="h24 ghost" data-k="dress">កូដសំលៀកបំពាក់</p>
     <p class="b16 nw" data-k="dressT">យើងខ្ញុំសូមអញ្ជើញភ្ញៀវជាទីស្រឡាញ់ទាំងអស់<br>ស្លៀកពាក់តាមពណ៌ទាំងនេះ ក្នុងថ្ងៃដ៏ពិសេស<br>របស់យើងខ្ញុំ។</p>
@@ -381,7 +379,6 @@
     menu.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-l]'); if (b) { setLang(b.dataset.l); menu.classList.remove('show'); } });
   });
   document.addEventListener('click', () => document.querySelectorAll('.menu').forEach(m => m.classList.remove('show')));
-  document.querySelector('.lost').addEventListener('click', e => { e.stopPropagation(); document.querySelector('.ct-menu').classList.add('show'); });
   try { const saved = localStorage.getItem('lang'); if (saved && saved !== 'km') setLang(saved); else setLang('km'); } catch { setLang('km'); }
 
   // map: full screen view + download
