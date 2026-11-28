@@ -135,7 +135,7 @@
   #sparkles { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
   #sparkles i { position:absolute; width:10px; height:10px; opacity:0; animation:twinkle 5s linear infinite;
     background:radial-gradient(circle, #fff 0 2px, transparent 2.6px), linear-gradient(#fff,#fff) 50%/2px 100% no-repeat, linear-gradient(#fff,#fff) 50%/100% 2px no-repeat;
-    clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%); filter:drop-shadow(0 0 3px rgba(255,255,255,.8)); }
+    clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%); will-change:transform,opacity; }
   @keyframes twinkle { 0% { opacity:0; transform:translateY(0) scale(.5) rotate(0); } 35% { opacity:.85; transform:translateY(-17.5px) scale(1) rotate(21deg); } 100% { opacity:0; transform:translateY(-50px) scale(.7) rotate(60deg); } }
   #pop { position:fixed; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; padding:24px; background:rgba(40,52,37,.45); opacity:0; visibility:hidden; transition:opacity .3s, visibility 0s .3s; }
   #pop.show { opacity:1; visibility:visible; transition:opacity .3s; }
@@ -193,7 +193,7 @@
 
   <!-- Date -->
   <div class="abs date reveal">
-    <p class="h24 nowrap ghost" data-k="date">កាលបរិច្ឆេទ</p>
+    <div class="ghost" style="display:flex;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 17.5h.01M12 17.5h.01" stroke-width="2.6"/></svg><p class="h24 nowrap" data-k="date">កាលបរិច្ឆេទ</p></div>
     <div class="row">
       <div class="cell"><p class="b16" data-k="l0">ថ្ងៃ</p><p class="h24 ghost" data-k="v0">អាទិត្យ</p></div>
       <div class="cell"><p class="b16" data-k="l1">ទី</p><p class="h24 ghost" data-k="v1">១៧</p></div>
@@ -204,7 +204,8 @@
   </div>
 
   <div class="reveal" style="position:absolute;inset:0;pointer-events:none">
-    <img class="txt" src="assets/text/date.png" alt="កាលបរិច្ឆេទ" style="left:157.9px;top:781.4px;width:124.2px;height:33.7px">
+    <svg class="abs km-pin" style="left:142px;top:786px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 17.5h.01M12 17.5h.01" stroke-width="2.6"/></svg>
+    <img class="txt" src="assets/text/date.png" alt="កាលបរិច្ឆេទ" style="left:174px;top:781.4px;width:124.2px;height:33.7px">
     <img class="txt" src="assets/text/sun.png" alt="អាទិត្យ" style="left:33.4px;top:889.9px;width:73.9px;height:34.8px">
     <img class="txt" src="assets/text/d17.png" alt="១៧" style="left:150.3px;top:892.6px;width:37.7px;height:22.9px">
     <img class="txt" src="assets/text/jan.png" alt="មករា" style="left:243.3px;top:897.3px;width:52.8px;height:18.3px">
@@ -381,7 +382,7 @@
     // mostly near the sides, only now and then toward the middle
     const place = el => { const r = Math.random(), x = r < .15 ? 30 + Math.random() * 40 : (r < .575 ? Math.random() * 30 : 70 + Math.random() * 30);
       el.style.left = x + '%'; el.style.top = Math.random() * 100 + '%'; };
-    for (let i = 0; i < 16; i++) { const el = document.createElement('i'), z = .6 + Math.random() * .8;
+    for (let i = 0; i < 10; i++) { const el = document.createElement('i'), z = .6 + Math.random() * .8;
       el.style.cssText = `width:${16 * z}px;height:${16 * z}px;animation-duration:${4 + Math.random() * 4}s;animation-delay:${-Math.random() * 8}s`;
       place(el); el.addEventListener('animationiteration', () => place(el)); sp.append(el); } }
 
@@ -390,7 +391,7 @@
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // wishes form → emailed to the couple via FormSubmit (first message triggers a one-time activation email)
-  const EMAIL = 'simcheyrithy88@gmail.com';
+  const EMAIL = '09ed4f967c4318ab6880a0c3ac8da11a'; // FormSubmit alias (private) for the couple's inbox
   const UI = { km:{ sending:'កំពុងផ្ញើ...', ok:'សារជូនពររបស់អ្នកត្រូវបានផ្ញើដោយជោគជ័យ!', fail:'មិនអាចផ្ញើបានទេ។ សូមព្យាយាមម្តងទៀត។', close:'យល់ព្រម' },
                en:{ sending:'Sending...', ok:'Your wish has been sent successfully!', fail:'Your wish could not be sent. Please try again.', close:'OK' },
                fr:{ sending:'Envoi...', ok:'Vos vœux ont bien été envoyés !', fail:'L’envoi a échoué. Veuillez réessayer.', close:'OK' } };
@@ -413,7 +414,8 @@
       const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method:'POST',
         headers:{ 'Content-Type':'application/json', Accept:'application/json' },
         body: JSON.stringify({ name, message: msg, _subject: 'សារជូនពរ ពី ' + name + ' · Engagement wish', _template:'table', _captcha:'false' }) });
-      ok = r.ok;
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && String(j.success) === 'true';
     } catch {}
     if (ok) f.reset();
     btn.disabled = false; btn.textContent = label;
