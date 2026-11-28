@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>សិរីមង្គលពិធីភ្ជាប់ពាក្យ · Sim Cheyrithy &amp; Hy Chheanling</title>
 <meta name="theme-color" content="#7f9978">
 <style>
@@ -24,7 +24,7 @@
   /* "Khmer M1" / "Khmer OS" are used first if installed on the device; web fonts are the fallback */
   :root { --g:#7f9978; --grey:#8c8c8c; --head:"Khmer M1","KM1","Battambang",serif; --body:"Khmer OS","Khmer","Battambang",serif; --noto:"Noto Sans Khmer",sans-serif; --script:"Allura",var(--head); --s:1; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { background:#7f9978; -webkit-text-size-adjust:100%; }
+  html { background:#7f9978; -webkit-text-size-adjust:100%; overflow-x:hidden; }
   /* pattern stays still while the page scrolls */
   body::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:#7f9978 url(assets/tile-invite.png) center top/calc(64px * var(--s)) calc(96px * var(--s)); }
   body { font-family:var(--body); color:var(--g); overflow-x:hidden; }
