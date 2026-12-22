@@ -114,14 +114,24 @@
   .l-title .km { font:32px var(--head); margin-bottom:-4px; text-shadow:0 3px 4px rgba(0,0,0,.2), 0 -1px 2px rgba(255,255,255,.25); }
   .l-title .en { font:24px var(--script); }
   .envelope { left:38px; top:353px; width:365px; height:250px; }
+  .flower.tl { left:10px; top:325px; width:139px; height:151px; }
+  .flower.br { left:308px; top:525px; width:115px; height:102px; }
   .stage > * { transition:opacity .5s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
   .seal { left:171px; top:468px; width:98px; height:98px; animation:pulse 3s ease-in-out infinite; }
   .hint { top:636px; width:274px; font:20px/25px var(--noto); animation:breathe 3s ease-in-out infinite; }
   #landing.open .stage > * { opacity:0; }
   #landing.open .hint { animation:none; }
-  #landing.open .envelope, #landing.open .txt { transform:scale(1.04); }
+  #landing.open .envelope, #landing.open .flower, #landing.open .txt { transform:scale(1.04); }
   #landing.open .seal { animation:none; transform:scale(.9); transition-duration:.3s; }
   @keyframes pulse { 50% { transform:scale(1.03); } }
+  /* first landing: items fade in from the top, one after another */
+  .stage > :not(.tools) { animation:drop 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards; }
+  .stage > .envelope { --d:.2s; }
+  .stage > .flower { --d:.45s; }
+  .stage > .seal { animation:drop 1s cubic-bezier(.2,.7,.2,1) .6s backwards, pulse 3s ease-in-out 1.6s infinite; }
+  .stage > .hint { animation:drop 1s cubic-bezier(.2,.7,.2,1) .8s backwards, breathe 3s ease-in-out 1.8s infinite; }
+  #landing.open .stage > * { animation:none; }
+  @keyframes drop { from { opacity:0; translate:0 -30px; } }
   @keyframes breathe { 50% { opacity:.55; } }
   .inv-wrap { opacity:0; transform:scale(.985); transform-origin:50% 0; transition:opacity .9s ease .4s, transform 1.2s cubic-bezier(.2,.7,.2,1) .4s; }
   body:not(.locked) .inv-wrap { opacity:1; transform:none; }
@@ -196,6 +206,8 @@
     <div class="abs cx l-title center"><p class="km ghost" data-k="title">សិរីមង្គលពិធីភ្ជាប់ពាក្យ</p><p class="en" data-k="sub">Engagement Invitation</p></div>
     <img class="txt" src="assets/text/landing-title.png" alt="សិរីមង្គលពិធីភ្ជាប់ពាក្យ" style="left:59.7px;top:231.4px;width:321.7px;height:56.8px">
     <img class="abs envelope" src="assets/envelope.png" alt="" width="365" height="250">
+    <img class="abs flower tl" src="assets/flower-tl.webp" alt="">
+    <img class="abs flower br" src="assets/flower-br.webp" alt="">
     <img class="abs seal" src="assets/seal.png" alt="" width="92" height="92">
     <p class="abs cx hint center" data-k="hint">សូមចុចដើម្បីបើកធៀប</p>
   </div>
@@ -266,7 +278,7 @@
   </div>
   <img class="txt reveal" src="assets/text/dress.png" alt="កូដសំលៀកបំពាក់" style="left:125.5px;top:1755.7px;width:188.9px;height:37.8px">
   <svg class="abs reveal" style="left:59px;top:1922px" width="322" height="50" viewBox="0 0 322 50" fill="none" stroke="#fff" stroke-width="2">
-    <circle cx="59" cy="25" r="24" fill="#4A5130"/><circle cx="127" cy="25" r="24" fill="#676C44"/><circle cx="195" cy="25" r="24" fill="#909575"/><circle cx="263" cy="25" r="24" fill="#BCBB9F"/></svg>
+    <circle cx="59" cy="25" r="24" fill="#4A5130"/><circle cx="127" cy="25" r="24" fill="#676C44"/><circle cx="195" cy="25" r="24" fill="#909575"/><circle cx="263" cy="25" r="24" fill="#C0C0C0"/></svg>
 
   <!-- Wishes -->
   <img class="abs" src="assets/chandelier.png" alt="" style="left:163px;top:2317px;width:113px;height:160px">
